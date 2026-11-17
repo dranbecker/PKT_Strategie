@@ -1,4 +1,5 @@
-// Build: ICF-Kreis – Beispieldaten, interaktiver Prototyp, statisches SVG für die Folie
+// Build: ICF-Kreis – Beispieldaten, interaktiver Prototyp (Fassung 2), statisches SVG für die Folie
+// Fassung 1 (icf-kreis.html, gebogene Kapitelnamen) bleibt eingefroren und wird nicht mehr erzeugt.
 // Aufruf: node build.js <repoRoot> <scratchDir>
 const fs = require('fs');
 const path = require('path');
@@ -10,8 +11,8 @@ const titles = Object.fromEntries(mapping.icf_codes.map(c => [c.code, c.titel_de
 const CH = [
   ['b1', 'Mentale Funktionen', 'Mental', 'b'],
   ['b2', 'Sinnesfunktionen und Schmerz', 'Sinne · Schmerz', 'b'],
-  ['b3', 'Stimm- und Sprechfunktionen', 'Stimme', 'b'],
-  ['b5', 'Funktionen des Verdauungs-, Stoffwechsel- und endokrinen Systems', 'Verdauung · Stoffw.', 'b'],
+  ['b3', 'Stimm- und Sprechfunktionen', 'Stimme · Sprechen', 'b'],
+  ['b5', 'Funktionen des Verdauungs-, Stoffwechsel- und endokrinen Systems', 'Verdauung · Stoffwechsel', 'b'],
   ['b7', 'Neuromuskuloskeletale und bewegungsbezogene Funktionen', 'Bewegung', 'b'],
   ['d1', 'Lernen und Wissensanwendung', 'Lernen', 'd'],
   ['d2', 'Allgemeine Aufgaben und Anforderungen', 'Aufgaben', 'd'],
@@ -157,16 +158,19 @@ function icfKreisSVG(model, daten, o = {}) {
     const [tx, ty] = P(R + 8, am);
     g += '<text class="ik-code" x="' + tx + '" y="' + ty + '" transform="rotate(' + (deg(am) + (flip ? 180 : 0)).toFixed(1) + ' ' + tx + ' ' + ty + ')" text-anchor="' + (flip ? 'end' : 'start') + '" dominant-baseline="central">' + p.c.code + '</text>';
   }
-  // Kapitel-Bänder und -Beschriftung
+  // Kapitel-Bänder und Beschriftung (waagerecht außerhalb des Bandes – passt auch bei schmalen Kapiteln)
   for (const s of model.sectors) {
     const a1 = ang(s._a0) + 0.003, a2 = ang(s._a1) - 0.003, rB = R + 50;
-    g += '<path class="ik-band ik-' + s.comp + '" d="' + arc(rB, rB + 9, a1, a2) + '"><title>' + s.id + ' ' + esc(s.titel) + '</title></path>';
-    const am = (a1 + a2) / 2, bottom = Math.sin(am) > 0.05, rt = rB + 24;
-    const id = 'ikp-' + (o.idp || '') + s.id;
-    const sw = bottom ? [P(rt + 8, a2), P(rt + 8, a1), 0] : [P(rt, a1), P(rt, a2), 1];
-    g += '<path id="' + id + '" fill="none" d="M' + sw[0][0] + ' ' + sw[0][1] + 'A' + (bottom ? rt + 8 : rt) + ' ' + (bottom ? rt + 8 : rt) + ' 0 0 ' + sw[2] + ' ' + sw[1][0] + ' ' + sw[1][1] + '"/>';
-    const passt = (s.id.length + s.kurz.length + 1) * 8.6 < rt * (a2 - a1);
-    g += '<text class="ik-ch"><textPath href="#' + id + '" startOffset="50%" text-anchor="middle"><tspan class="ik-chid">' + s.id + '</tspan>' + (passt ? ' ' + esc(s.kurz) : '') + '</textPath><title>' + s.id + ' ' + esc(s.titel) + '</title></text>';
+    const tt = '<title>' + s.id + ' ' + esc(s.titel) + '</title>';
+    g += '<path class="ik-band ik-' + s.comp + '" d="' + arc(rB, rB + 9, a1, a2) + '">' + tt + '</path>';
+    const am = (a1 + a2) / 2, ca = Math.cos(am), sa = Math.sin(am);
+    const [ix, iy] = P(rB + 22, am).map(Number);
+    let y1, anc;
+    if (ca > 0.3) { anc = 'start'; y1 = iy - 8; }
+    else if (ca < -0.3) { anc = 'end'; y1 = iy - 8; }
+    else { anc = 'middle'; y1 = sa < 0 ? iy - 22 : iy + 4; }
+    g += '<text text-anchor="' + anc + '" dominant-baseline="central"><tspan class="ik-lbl1" x="' + ix.toFixed(1) + '" y="' + y1.toFixed(1) + '">' + s.id + '</tspan>' +
+      '<tspan class="ik-lbl2" x="' + ix.toFixed(1) + '" y="' + (y1 + 17).toFixed(1) + '">' + esc(s.kurz) + '</tspan>' + tt + '</text>';
   }
   // Grenze mäßig | erheblich: Umriss aller Felder, in denen mindestens ein verknüpftes Item >= o.grenze (Standard 3) ist.
   // Orientierungswert, nicht validiert (PDQ-39 misst Häufigkeit, WHODAS 2.0 Schweregrad).
@@ -222,8 +226,8 @@ function icfKreisSVG(model, daten, o = {}) {
   g += '<circle class="ik-center" r="' + (R0 - 6) + '"/>';
   g += '<text class="ik-c1" y="-8" text-anchor="middle">' + esc(o.zentrum1 ?? 'Patient') + '</text>';
   g += '<text class="ik-c2" y="16" text-anchor="middle">' + esc(o.zentrum2 ?? (daten.zeitpunkte[0].label + ' → ' + daten.zeitpunkte[n - 1].label)) + '</text>';
-  const V = R + 112;
-  return '<svg class="ik" viewBox="' + (-V) + ' ' + (-V) + ' ' + 2 * V + ' ' + 2 * V + '" role="img" aria-label="' + esc(o.aria || 'ICF-Kreis') + '">' + g + '</svg>';
+  const VX = R + 220, VY = R + 115;
+  return '<svg class="ik" viewBox="' + (-VX) + ' ' + (-VY) + ' ' + 2 * VX + ' ' + 2 * VY + '" role="img" aria-label="' + esc(o.aria || 'ICF-Kreis') + '">' + g + '</svg>';
 }
 `;
 eval(shared + ';globalThis.icfKreisSVG=icfKreisSVG;globalThis.icfWerte=icfWerte;');
@@ -244,7 +248,7 @@ const html = tpl
   .replace('/*SHARED*/', shared)
   .replace('/*MODEL*/', JSON.stringify(model))
   .replace('/*DATEN*/', JSON.stringify(beispiel));
-fs.writeFileSync(path.join(repo, 'werkzeuge/icf/icf-kreis.html'), html);
+fs.writeFileSync(path.join(repo, 'werkzeuge/icf/icf-kreis-v2.html'), html);
 
 const w = icfWerte(model, beispiel);
 console.log('Speichen:', model.sectors.reduce((a, s) => a + s.codes.length, 0), 'Sektoren:', model.sectors.length);

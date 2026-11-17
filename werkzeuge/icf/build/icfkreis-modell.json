@@ -178,7 +178,7 @@
   {
    "id": "b3",
    "titel": "Stimm- und Sprechfunktionen",
-   "kurz": "Stimme",
+   "kurz": "Stimme · Sprechen",
    "comp": "b",
    "codes": [
     {
@@ -210,7 +210,7 @@
   {
    "id": "b5",
    "titel": "Funktionen des Verdauungs-, Stoffwechsel- und endokrinen Systems",
-   "kurz": "Verdauung · Stoffw.",
+   "kurz": "Verdauung · Stoffwechsel",
    "comp": "b",
    "codes": [
     {

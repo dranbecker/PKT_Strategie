@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-11-17
+
+### Hinzugefügt
+- `werkzeuge/icf/icf-kreis-v2.html`: zweite Fassung des ICF-Kreises
+  (Fassung 1 bleibt unverändert). Kapitelnamen stehen waagerecht
+  außerhalb des Bandes (Code fett, Kurztitel darunter), damit auch
+  schmale Kapitel lesbar sind, z. B. b5 „Verdauung · Stoffwechsel“.
+  Farbskala und Grenzlinie wie Fassung 1. Status: Konzept
+
+### Geändert
+- `werkzeuge/icf/build/`: Build-Skript, CSS und Vorlage auf die neue
+  Kapitelbeschriftung umgestellt (auch Folien-Grafik
+  `icf-kreis-slide.svg`); Kurztitel b3 „Stimme · Sprechen“, b5
+  „Verdauung · Stoffwechsel“. Das Build erzeugt jetzt
+  `icf-kreis-v2.html`, Fassung 1 bleibt eingefroren
+
 ## 2026-11-01
 
 ### Hinzugefügt

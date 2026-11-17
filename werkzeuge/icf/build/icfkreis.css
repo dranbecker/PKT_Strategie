@@ -13,7 +13,7 @@
 .ik-gas{fill:var(--ik-surf);stroke:var(--ik-gas);stroke-width:2;pointer-events:none}
 .ik-code{font-size:11px;fill:var(--ik-mut);font-variant-numeric:tabular-nums}
 .ik-band.ik-b{fill:var(--ik-b)}.ik-band.ik-d{fill:var(--ik-d)}.ik-band.ik-e{fill:var(--ik-e)}
-.ik-ch{font-size:15px;font-weight:600;fill:var(--ik-ink)}.ik-chid{fill:var(--ik-mut);font-weight:600}
+.ik-lbl1{font-size:15px;font-weight:700;fill:var(--ik-ink)}.ik-lbl2{font-size:13px;fill:var(--ik-mut)}
 .ik-ring{font-size:11.5px;font-weight:600;fill:var(--ik-mut)}
 .ik-center{fill:none;stroke:var(--qline);stroke-width:1}
 .ik-c1{font-size:19px;font-weight:700;fill:var(--ik-ink)}.ik-c2{font-size:12.5px;fill:var(--ik-mut)}
