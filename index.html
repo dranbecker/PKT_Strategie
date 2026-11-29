@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PKT 3.0 – Parkinson-Komplexbehandlung</title>
+<meta name="description" content="Konzept PKT 3.0: interprofessionelle Parkinson-Komplexbehandlung mit ICF-basierter Dokumentation und Zielsteuerung – Dokumente und interaktiver ICF-Kreis.">
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#fff;--ink:#1d1d1f;--mut:#6e6e73;--card:#f5f5f7;--line:#d2d2d7;--acc:#0071e3;--hero1:#eaf3ff;--hero2:#f6efff;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--ink:#f5f5f7;--mut:#a1a1a6;--card:#1c1c1e;--line:#38383a;--acc:#2997ff;--hero1:#0d1b2e;--hero2:#1c1330}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:36px 16px 56px}
+a{color:var(--acc)}
+.kicker{color:var(--acc);font-weight:600;margin:0}
+h1{font-size:clamp(30px,5vw,44px);letter-spacing:-.02em;line-height:1.1;margin:6px 0 10px}
+.lead{font-size:18px;color:var(--mut);max-width:760px;margin:0 0 28px}
+/* ICF-Kreis dominierend */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:28px;align-items:center;background:linear-gradient(135deg,var(--hero1),var(--hero2));border-radius:24px;padding:28px 32px;margin-bottom:36px}
+.hero h2{font-size:clamp(26px,4vw,34px);letter-spacing:-.015em;margin:2px 0 8px}
+.hero p{margin:0 0 14px;max-width:560px}
+.hero .note{font-size:14px;color:var(--mut);margin:12px 0 0}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;font-weight:600;border-radius:999px;padding:10px 20px;text-decoration:none;border:1px solid var(--acc)}
+.btn.primary{background:var(--acc);color:#fff}.btn.ghost{color:var(--acc);background:transparent}
+.btn:hover{filter:brightness(1.08)}
+.emblem{width:210px;height:210px;justify-self:center;display:block}
+.emblem path{stroke:var(--bg);stroke-width:1.2}
+@media (max-width:720px){.hero{grid-template-columns:1fr;padding:22px 20px}.emblem{width:150px;height:150px;grid-row:1}}
+section.wide{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+section.wide h3{margin:0}section.wide .chips{margin:0}
+/* Bereiche */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+section{background:var(--card);border-radius:18px;padding:18px 20px}
+section h3{font-size:18px;margin:0 0 2px}
+section .sub{font-size:14px;color:var(--mut);margin:0 0 10px}
+ul{list-style:none;padding:0;margin:0}
+li{padding:6px 0;border-top:1px solid var(--line)}
+li:first-child{border-top:0}
+li a{text-decoration:none;font-weight:500}
+li a:hover{text-decoration:underline}
+li small{display:block;color:var(--mut);font-size:13.5px}
+.st{font-size:11.5px;font-weight:700;letter-spacing:.02em;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:1px;border:1px solid var(--line);color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips a{font-size:13.5px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--bg)}
+.chips a:hover{border-color:var(--acc)}
+.hint{font-size:13.5px;color:var(--mut);margin:22px 0 0}
+footer{font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-top:16px;margin-top:32px}
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">Parkinson-Versorgung am SRH Kurpfalzkrankenhaus (KKH) · öffentliches Konzept</p>
+  <h1>PKT 3.0 – Parkinson-Komplexbehandlung</h1>
+  <p class="lead">Interprofessionelle Prozessverteilung, Datenhoheit statt Mehrfach-Anamnese und ICF-basierte Dokumentation und Zielsteuerung in der stationären Parkinson-Komplexbehandlung (OPS 8-97d).</p>
+
+  <div class="hero">
+    <div>
+      <p class="kicker">Interaktives Werkzeug · Prototyp</p>
+      <h2>ICF-Kreis</h2>
+      <p>Der Langzeitverlauf der Funktionsfähigkeit auf einen Blick: ICF-Kapitel als Segmente, Erhebungen mit PDQ-39 und WHODAS 2.0 als Ringe. Die Farbe zeigt, welche Berufsgruppe den Bereich verantwortet; dazu kommen Medikation, Aufenthalte und Kontakte.</p>
+      <div class="btns">
+        <a class="btn primary" href="werkzeuge/icf/icf-kreis-v6-medikation.html">ICF-Kreis öffnen</a>
+        <a class="btn ghost" href="werkzeuge/icf/">Alle Fassungen</a>
+      </div>
+      <p class="note">Fiktiver Beispielverlauf – keine echten Patientendaten, keine Therapieempfehlung. Läuft vollständig im Browser.</p>
+    </div>
+    <svg class="emblem" id="emblem" viewBox="-105 -105 210 210" role="img" aria-label="Stilisierter ICF-Kreis"></svg>
+  </div>
+
+  <div class="grid">
+    <section>
+      <h3>Einstieg</h3>
+      <p class="sub">Worum es geht und Grundbegriffe</p>
+      <ul>
+        <li><a href="https://github.com/dranbecker/PKT_Strategie/blob/main/README.md">Projektübersicht</a><small>Ziele und Inhalt des Repositorys</small></li>
+        <li><a href="https://github.com/dranbecker/PKT_Strategie/blob/main/was_ist_icf.md">Was ist die ICF?</a><small>Körperfunktionen, Aktivitäten, Teilhabe, Kontextfaktoren</small></li>
+        <li><a href="https://github.com/dranbecker/PKT_Strategie/blob/main/Studienlage.md">Studienlage</a><small>Lebensqualität und funktionelle Outcomes</small></li>
+        <li><a href="https://github.com/dranbecker/PKT_Strategie/blob/main/ABKUERZUNGEN.md">Abkürzungen und Begriffe</a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h3>Prozesse</h3>
+      <p class="sub">Wer macht was, wann – und wer hält welche Daten</p>
+      <ul>
+        <li><a href="https://github.com/dranbecker/PKT_Strategie/blob/main/prozesse/patient-journey.md">Patient Journey</a><span class="st">Konzept</span><small>12 Phasen von der Ambulanz bis zur Nachsorge</small></li>
+        <li><a href="https://github.com/dranbecker/PKT_Strategie/blob/main/prozesse/raci-matrix.md">RACI-Matrix und Datenhoheit</a><span class="st">Konzept</span><small>Verantwortung je Aufgabe, ein Owner je Datenobjekt</small></li>
+        <li><a href="https://github.com/dranbecker/PKT_Strategie/blob/main/prozesse/icf-ziele-und-messung.md">ICF-Ziele und Messung</a><span class="st">Konzept</span><small>GAS-Zielmatrix und Kernset der Assessments</small></li>
+        <li><a href="https://github.com/dranbecker/PKT_Strategie/blob/main/prozesse/README.md">Alle Prozessdokumente</a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h3>Rollen</h3>
+      <p class="sub">Rollenprofile im interprofessionellen Team</p>
+      <ul>
+        <li><a href="https://github.com/dranbecker/PKT_Strategie/blob/main/rollen/oberaerzte.md">Oberärztinnen und Oberärzte</a><span class="st">Konzept</span><small>Entscheider und Lotsen der Therapie</small></li>
+        <li><a href="https://github.com/dranbecker/PKT_Strategie/blob/main/rollen/physician-assistance.md">Physician Assistance</a><span class="st">Konzept</span></li>
+        <li><a href="https://github.com/dranbecker/PKT_Strategie/blob/main/rollen/parkinson-nurse.md">Parkinson Nurse</a><span class="st">Konzept</span></li>
+      </ul>
+    </section>
+
+    <section>
+      <h3>Screenings</h3>
+      <p class="sub">Screenen – Vertiefen – Weiterleiten, je Berufsgruppe</p>
+      <ul>
+        <li><a href="https://github.com/dranbecker/PKT_Strategie/blob/main/screening/README.md">Übersicht und Weiterleitungen</a><span class="st">Konzept</span></li>
+      </ul>
+      <div class="chips">
+        <a href="https://github.com/dranbecker/PKT_Strategie/blob/main/screening/screening_diagnostik.md">Diagnostik</a>
+        <a href="https://github.com/dranbecker/PKT_Strategie/blob/main/screening/screening_pdnurse.md">Parkinson Nurse</a>
+        <a href="https://github.com/dranbecker/PKT_Strategie/blob/main/screening/screening_physiotherapie.md">Physiotherapie</a>
+        <a href="https://github.com/dranbecker/PKT_Strategie/blob/main/screening/screening_ergotherapie.md">Ergotherapie</a>
+        <a href="https://github.com/dranbecker/PKT_Strategie/blob/main/screening/screening_logopaedie.md">Logopädie</a>
+        <a href="https://github.com/dranbecker/PKT_Strategie/blob/main/screening/screening_neuropsychologie.md">Neuropsychologie</a>
+        <a href="https://github.com/dranbecker/PKT_Strategie/blob/main/screening/screening_sozialmedizin.md">Sozialarbeit</a>
+        <a href="https://github.com/dranbecker/PKT_Strategie/blob/main/screening/screening_ernaehrung.md">Ernährung</a>
+      </div>
+    </section>
+
+    <section>
+      <h3>Medikationsmanagement</h3>
+      <p class="sub">Von der Aufnahme bis zur Entlassung</p>
+      <ul>
+        <li><a href="https://github.com/dranbecker/PKT_Strategie/blob/main/medikationsmanagement/README.md">Überblick</a></li>
+        <li><a href="https://github.com/dranbecker/PKT_Strategie/blob/main/medikationsmanagement/strip-pd.md">STRIP-PD</a><small>Systematische Medikationsanalyse</small></li>
+        <li><a href="https://github.com/dranbecker/PKT_Strategie/blob/main/medikationsmanagement/aufnahme-medikationsreview.md">Review bei Aufnahme</a></li>
+        <li><a href="https://github.com/dranbecker/PKT_Strategie/blob/main/medikationsmanagement/monitoring.md">Monitoring</a></li>
+        <li><a href="https://github.com/dranbecker/PKT_Strategie/blob/main/medikationsmanagement/entlassmanagement.md">Entlassmanagement</a></li>
+      </ul>
+      <div class="chips">
+        <a href="https://github.com/dranbecker/PKT_Strategie/blob/main/medikationsmanagement/parkinson-spezifische-pruefung.md">Parkinson-spezifische Prüfung</a>
+        <a href="https://github.com/dranbecker/PKT_Strategie/blob/main/medikationsmanagement/checkliste.md">Checkliste</a>
+      </div>
+    </section>
+
+    <section>
+      <h3>Werkzeuge</h3>
+      <p class="sub">Dokumentation heute, Daten morgen</p>
+      <ul>
+        <li><a href="werkzeuge/icf/">ICF-Kreis – alle Fassungen</a><span class="st">Prototyp</span></li>
+        <li><a href="https://github.com/dranbecker/PKT_Strategie/blob/main/werkzeuge/orbis/README.md">Orbis-Textbausteine</a><span class="st">Entwurf</span><small>Aufnahme, Screenings, Zielmatrix, Teambesprechung, Arztbrief</small></li>
+        <li><a href="https://github.com/dranbecker/PKT_Strategie/blob/main/werkzeuge/parson/README.md">PARson – Parkinson-Informationen als FHIR</a><span class="st">Vision</span></li>
+        <li><a href="werkzeuge/icf/icf-mapping-pdq39-whodas.json">ICF-Mapping PDQ-39 / WHODAS 2.0</a><span class="st">JSON</span></li>
+        <li><a href="https://github.com/dranbecker/PKT_Strategie/blob/main/werkzeuge/README.md">Alle Werkzeuge</a></li>
+      </ul>
+    </section>
+
+    <section class="wide">
+      <h3>Projekt</h3>
+      <div class="chips">
+        <a href="https://github.com/dranbecker/PKT_Strategie/blob/main/ENTSCHEIDUNGEN.md">Entscheidungen E-001 ff.</a>
+        <a href="https://github.com/dranbecker/PKT_Strategie/blob/main/CHANGELOG.md">Changelog</a>
+        <a href="https://github.com/dranbecker/PKT_Strategie/blob/main/LICENSE.md">Lizenz CC BY-NC 4.0</a>
+        <a href="https://github.com/dranbecker/PKT_Strategie">Repository auf GitHub</a>
+      </div>
+    </section>
+  </div>
+
+  <p class="hint">Dokumente öffnen sich formatiert auf GitHub. Der ICF-Kreis läuft direkt auf dieser Seite.</p>
+  <footer>
+    <a href="https://github.com/dranbecker/PKT_Strategie">Repository auf GitHub</a> · Lizenz CC BY-NC 4.0 · Status der Inhalte je Dokument angegeben
+  </footer>
+</main>
+<script>
+// Emblem: stilisierter ICF-Kreis – Sektoren je Berufsgruppe, Ringe mit wechselnder Helligkeit (rein dekorativ)
+(function () {
+  const svg = document.getElementById('emblem'), R0 = 34, R = 100, n = 4, gap = 0.55;
+  const farben = ['#266ec3', '#b24b0a', '#9d4997', '#07835e', '#7d56b8', '#876b01', '#7d56b8', '#07835e', '#876b01'];
+  const breite = [3, 2, 2, 3, 3, 5, 3, 2, 4];
+  const summe = breite.reduce((a, b) => a + b, 0), voll = 2 * Math.PI - gap;
+  const P = (r, a) => (r * Math.cos(a)).toFixed(2) + ' ' + (r * Math.sin(a)).toFixed(2);
+  const arc = (r1, r2, a1, a2) => 'M' + P(r1, a1) + 'L' + P(r2, a1) + 'A' + r2 + ' ' + r2 + ' 0 0 1 ' + P(r2, a2) + 'L' + P(r1, a2) + 'A' + r1 + ' ' + r1 + ' 0 0 0 ' + P(r1, a1) + 'Z';
+  const hell = [0.35, 0.55, 0.8, 1, 0.45, 0.7, 0.9, 0.6];
+  let a = -Math.PI / 2 + gap / 2, g = '', z = 0;
+  farben.forEach((f, i) => {
+    const w = breite[i] / summe * voll;
+    for (let s = 0; s < breite[i]; s++) {
+      const s1 = a + s * w / breite[i], s2 = s1 + w / breite[i];
+      for (let k = 0; k < n; k++) {
+        const r1 = R0 + k * (R - R0) / n, r2 = r1 + (R - R0) / n;
+        g += '<path d="' + arc(r1, r2, s1, s2) + '" fill="' + f + '" fill-opacity="' + hell[(z++ * 3 + k) % hell.length] + '"/>';
+      }
+    }
+    a += w;
+  });
+  svg.innerHTML = g;
+})();
+</script>
+</body>
+</html>

@@ -3,6 +3,10 @@
 ## 2026-11-29
 
 ### Hinzugefügt
+- `index.html`: Startseite des Projekts für GitHub Pages – ICF-Kreis
+  prominent oben, darunter Einstieg, Prozesse, Rollen, Screenings,
+  Medikationsmanagement, Werkzeuge und Projekt mit Links auf die
+  Dokumente
 - `werkzeuge/icf/index.html`: Einstiegsseite mit allen Fassungen des
   ICF-Kreises für die Veröffentlichung über GitHub Pages
 - `.nojekyll`: Dateien werden von GitHub Pages unverändert ausgeliefert
