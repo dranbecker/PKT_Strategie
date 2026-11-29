@@ -1,5 +1,78 @@
 # Changelog
 
+## 2026-11-29
+
+### Hinzugefügt
+- `werkzeuge/icf/index.html`: Einstiegsseite mit allen Fassungen des
+  ICF-Kreises für die Veröffentlichung über GitHub Pages
+- `.nojekyll`: Dateien werden von GitHub Pages unverändert ausgeliefert
+- `werkzeuge/README.md`: Abschnitt „ICF-Kreis online“
+
+## 2026-11-26
+
+### Hinzugefügt
+- `werkzeuge/icf/icf-kreis-v3-berufsgruppen.html`: dritte Fassung des
+  ICF-Kreises (Fassungen 1 und 2 bleiben unverändert). Der Farbton zeigt
+  die Berufsgruppe mit der Datenhoheit je ICF-Code (ÄD, NP, LO, PT, ET,
+  SD), die Helligkeit wie bisher die Ausprägung aus PDQ-39 und
+  WHODAS 2.0 (0–4). Owner-Band mit Kürzel um den Kreis, Hervorhebung
+  einer Berufsgruppe per Klick auf die Legende, Detailfeld mit
+  Datenhoheit, Therapieführung und mitlesenden Gruppen, Tabellenansicht
+  mit Spalte „Datenhoheit“. Grenzlinie „erheblich“ schwarz bzw. weiß
+  statt rot. Farben auf Farbsehschwäche geprüft. Status: Konzept
+  Seitenleiste: Berufsgruppen oben mit Schaltfläche „Alle“ (alle
+  Berufsgruppen sichtbar, hebt jede Hervorhebung auf); ICF-Codes und
+  Items der Auswahl darunter
+- `werkzeuge/icf/beispiel-verlauf-fiktiv.json` und `build/build.js`:
+  ärztliche Kontakte des fiktiven Beispielverlaufs mit Kurzbefund
+  (`aussage`) und Konsequenz für den weiteren Verlauf (`konsequenz`);
+  beide Felder sind optional. Fassung 3 zeigt sie beim Überfahren mit
+  der Maus und nach Antippen im Detailfeld
+- `werkzeuge/icf/beispiel-verlauf-fiktiv.json` und `build/build.js`:
+  Abschnitt `therapie` mit fiktiver Medikationshistorie 2019–2026
+  (L-Dopa, Agonisten, MAO-B-, COMT-Hemmer, Amantadin), gespeichert als
+  Änderungen mit Dosis, Schema, Indikation/Grund und Verweis auf den
+  ärztlichen Kontakt; Nebenwirkungen mit betroffenem ICF-Code;
+  Device-Abklärung. Das Build prüft Verweise und Reihenfolge.
+  Grundlage für Fassung 4 des ICF-Kreises
+- `werkzeuge/icf/icf-kreis-v4-therapie.html`: vierte Fassung des
+  ICF-Kreises (Fassung 3 bleibt unverändert). Oberes Segment auf etwa
+  57° verbreitert: links Spuren für L-Dopa, Agonisten, MAO-B-, COMT-Hemmer
+  und Amantadin (Linienbreite = Dosisstufe relativ zum eigenen Verlauf,
+  Querstriche für Ersteinstieg und Änderungen), rechts stationär,
+  Device und Kontakte. Nebenwirkungen als Warndreieck auf der Spur und
+  in der ICF-Zelle. Mouse-over mit Dosis, Schema, Ersteinstieg,
+  Indikation, letzter Änderung und Nebenwirkungen; Antippen zeigt die
+  Historie des Wirkstoffs; Antippen einer Ringbeschriftung zeigt die
+  Medikation zu diesem Zeitpunkt. Kontakt-Tooltips nennen die dort
+  beschlossenen Änderungen. Vorgeschichte vor der ersten Erhebung
+  gestaucht im Innenkreis. Schalter „Therapieverlauf“, Tabellen zu
+  Medikation und Nebenwirkungen. Status: Konzept
+- `werkzeuge/icf/icf-kreis-v5-ansichten.html`: fünfte Fassung (Fassung 4
+  bleibt unverändert). Oberes Segment immer gleich groß und umschaltbar
+  (Schaltfläche, Umschalter über dem Kreis oder Taste M): Medikation
+  mit L-Dopa, Agonisten, MAO-B links sowie COMT, Amantadin und Device
+  rechts, mit mehr Abstand zwischen den Spuren; Versorgung mit
+  stationären Aufenthalten links und ärztlichen bzw. PN-Kontakten auf
+  getrennten Spuren rechts. Nebenwirkungsmarker in den ICF-Zellen und
+  die Medikation je Zeitpunkt bleiben in beiden Ansichten verfügbar;
+  die Legende zeigt nur die aktive Ansicht. Status: Konzept
+- `werkzeuge/icf/icf-kreis-v6-medikation.html`: sechste Fassung
+  (Fassung 5 bleibt unverändert). Medikation als breite Speichen je
+  Wirkstoffklasse (links L-Dopa, Agonisten, MAO-B; rechts COMT,
+  Amantadin, Device), Beginn am ersten ICF-Ring, Dosisstufe als
+  Graustufe, Wirkstoffkürzel im Band, „seit MM/JJ“ bei früherem Beginn.
+  Neue maßstäbliche Zeitleiste unter dem Kreis ab Therapiebeginn mit
+  stationären Aufenthalten, Nebenwirkungen und Erhebungen; Maus über die
+  Leiste zeigt die Medikation an diesem Tag, Klick übernimmt sie ins
+  Detailfeld; Erhebungsdaten in Kreis und Zeitleiste sind verknüpft.
+  Darstellung nach Belden et al. 2019. Status: Konzept
+- `ENTSCHEIDUNGEN.md`: E-014 Therapieverlauf im ICF-Kreis, ergänzt um
+  das umschaltbare Segment (Fassung 5) und die Speichen mit Zeitleiste
+  (Fassung 6)
+- `ENTSCHEIDUNGEN.md`: E-013 Datenhoheit je ICF-Code im ICF-Kreis
+- `werkzeuge/README.md`: ICF-Kreis nach Berufsgruppen ergänzt
+
 ## 2026-11-17
 
 ### Hinzugefügt

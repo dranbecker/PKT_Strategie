@@ -132,3 +132,64 @@ Nummern ohne Eintrag betreffen einrichtungsinterne Entscheidungen.
   wie exakte Einnahmezeiten, ON/OFF-Tagebuch, Device-Parameter und
   ICF-Ziele mit GAS nicht ab. Die Orbis-Textbausteine (E-008) haben
   Vorrang; ihre Felder sind die fachliche Vorlage für spätere Profile.
+
+## E-013 · Datenhoheit je ICF-Code im ICF-Kreis
+
+- **Datum:** 2026-11-26 · **Status:** Konzept (Abstimmung im Team steht aus)
+- **Entscheidung:** Jeder ICF-Code des ICF-Kreises erhält genau eine
+  verantwortliche Berufsgruppe. Maßgeblich ist die **Datenhoheit** der
+  [RACI-Matrix](prozesse/raci-matrix.md#datenhoheit-single-source-of-truth)
+  (wer den Bereich im Screening erhebt und aktuell hält), nicht die
+  Therapieführung. Zuordnung: ÄD – b134, b156, b270, b280, b550 und
+  Motorik nach MDS-UPDRS III (b735, b760, b765); NP – b140, b144, b152,
+  d155, d160, d175, d310; LO – b310, b320, b510, d330, d350; PT – b770,
+  b780, d410, d415, d430, d450, d460; ET – d170, d2, d440, d5, d6;
+  SD – d7, d8, d9, e3, e4. Weicht die Therapieführung ab (b152 → PSY,
+  b134 → ÄD/PSY), steht sie im Detailfeld.
+- **Alternativen:** Therapieführung als Bezug; gemeinsame Farbe ÄD/PN;
+  Motorik (b735–b765) bei PT; d7 und e4 bei PSY.
+- **Begründung:** Die Datenhoheit folgt dem Prinzip „Screenen –
+  Vertiefen – Weiterleiten“ und vermeidet Doppelerhebungen (E-001).
+  d7, d9 und e4 sind in der Datenhoheit nicht ausdrücklich geregelt;
+  sie liegen beim SD wie die soziale Situation und e3.
+
+## E-014 · Therapieverlauf im ICF-Kreis
+
+- **Datum:** 2026-11-26 · **Status:** Konzept (Prototyp Fassung 4)
+- **Entscheidung:** Die Parkinson-Medikation wird im oberen Segment des
+  ICF-Kreises als je eine Spur pro Wirkstoffklasse gezeigt (L-Dopa,
+  Dopaminagonisten, MAO-B-Hemmer, COMT-Hemmer, Amantadin), daneben eine
+  Spur für Device-Therapien (THS, Pumpen). Gespeichert werden nur
+  **Änderungen** (Start, Steigerung, Reduktion, Stopp) mit Tagesdosis,
+  Schema, Indikation bzw. Grund und Verweis auf den ärztlichen Kontakt;
+  Nebenwirkungen tragen den betroffenen ICF-Code und erscheinen auch in
+  der ICF-Zelle. Die Linienbreite zeigt die Dosis in drei Stufen
+  **relativ zur höchsten Dosis desselben Wirkstoffs im eigenen
+  Verlauf**; die genaue Dosis steht im Mouse-over.
+- **Alternativen:** Dosisstufen aus Fachinformationen; einheitliche
+  Stufen über die Levodopa-Äquivalenzdosis (LED); getrennte Zeitleiste
+  außerhalb des Kreises.
+- **Begründung:** Die relative Darstellung braucht keine ungeprüften
+  medizinischen Schwellenwerte und zeigt trotzdem jede Steigerung und
+  Reduktion. Absolute Dosis und Vergleich zwischen Personen sind damit
+  nicht möglich; eine LED-Summe bleibt für die Arbeit mit echten
+  Verläufen vorgemerkt. Das Speichern von Änderungen entspricht der
+  Medikationsdokumentation (STRIP-PD, Datenhoheit: Medikationsanamnese
+  PN, Analyse KP, Entscheidung ÄD) und lässt sich später auf FHIR
+  abbilden (E-012).
+- **Ergänzung (Fassung 5):** Das obere Segment hat eine feste Größe und
+  wird umgeschaltet: Ansicht **Medikation** (fünf Wirkstoffklassen und
+  Device-Therapie) oder Ansicht **Versorgung** (stationäre Aufenthalte,
+  ärztliche und PN-Kontakte auf getrennten Spuren). Device-Therapien
+  gehören zur Medikationsansicht. So bleibt jede Ansicht lesbar, statt
+  alles in einen Bereich zu drängen.
+- **Ergänzung (Fassung 6):** In der Medikationsansicht bekommt jede
+  Wirkstoffklasse eine breite Speiche, die am ersten ICF-Ring beginnt;
+  die Dosisstufe wird als Graustufe in einem Band fester Breite gezeigt
+  statt als Linienbreite. Darunter steht eine maßstäbliche Zeitleiste
+  ab Therapiebeginn (eine Zeile je Klasse). Vorbild ist die
+  Medikationszeitleiste von Belden et al. (JAMIA 2019;26(2):95–105), die
+  in fünf Aufgaben genauer gelesen wurde als eine Tabelle. Die
+  Vorgeschichte vor der ersten Erhebung wird im Kreis nicht mehr
+  gestaucht, sondern im Band als „seit MM/JJ“ vermerkt und in der
+  Zeitleiste vollständig gezeigt.

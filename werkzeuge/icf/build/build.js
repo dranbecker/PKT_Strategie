@@ -75,9 +75,85 @@ const who = { // Schweregrad 0–4, gespeichert als WHODAS-Antwort 1–5; null =
   'D6.1': [1,1,2,2,3], 'D6.2': [1,1,1,2,2], 'D6.3': [0,0,0,1,1], 'D6.4': [1,1,1,2,2], 'D6.5': [1,1,1,2,2],
   'D6.6': [0,0,0,1,1], 'D6.7': [1,1,1,2,2], 'D6.8': [1,1,1,2,2],
 };
+// Fiktive Kurzaussagen der ärztlichen Kontakte (Befund in einem Satz + Konsequenz) – Beispiel, keine echten Daten
+const KONTAKT = {
+  '2023-06-20': { aussage: 'Nach PKT-Aufenthalt stabil, Gehstrecke länger; leichtes Wearing-off am Nachmittag.', konsequenz: 'Levodopa-Intervall verkürzt, Heimübungsprogramm fortführen, Kontrolle in 4 Monaten.' },
+  '2023-10-17': { aussage: 'Wearing-off gebessert, keine Dyskinesien, Gang sicher.', konsequenz: 'Medikation unverändert; ambulante Physiotherapie weiter verordnet.' },
+  '2024-06-11': { aussage: 'Stimme leiser (fällt Angehörigen auf), gelegentlich Freezing an Türschwellen.', konsequenz: 'Ambulante Logopädie (LSVT LOUD) empfohlen; Cueing-Strategien wiederholt.' },
+  '2024-11-19': { aussage: 'Off-Phasen länger, vermehrte Tagesmüdigkeit.', konsequenz: 'Medikation angepasst, Schlaf im Tagebuch erfassen; Fahrtauglichkeit angesprochen.' },
+  '2025-05-06': { aussage: 'Zwei Beinahe-Stürze, Sturzangst; Rückzug aus Gruppenaktivitäten.', konsequenz: 'Sturzprävention und Hilfsmittelberatung (Rollator für längere Strecken); bei Sturz früher wiedervorstellen.' },
+  '2025-09-09': { aussage: 'Nach Sturz und stationärem Aufenthalt mit Rollator mobil; Konzentration und Gedächtnis subjektiv schlechter.', konsequenz: 'Neuropsychologische Testung beim nächsten Kontakt; Medikation auf kognitiv belastende Substanzen geprüft.' },
+  '2026-01-27': { aussage: 'Fluktuationen trotz Anpassung; Device-Therapie besprochen, Patient möchte zunächst konservativ bleiben.', konsequenz: 'Informationsmaterial Device-Therapien mitgegeben; erneute PKT erwogen.' },
+  '2026-05-19': { aussage: 'Sprechen deutlich leiser, Freezing häufiger; Rückzug aus Chor und Verein.', konsequenz: 'PKT-Aufenthalt empfohlen, Schwerpunkt Kommunikation, Mobilität und Teilhabe.' },
+  '2026-09-01': { aussage: 'Indikation PKT bestätigt: Fluktuationen, Gangstörung mit Freezing, Hypophonie, sozialer Rückzug.', konsequenz: 'Aufnahme geplant; Pre-Admission mit PDQ-39, WHODAS 2.0, FOG-Q und Tagebuch (10/26).' },
+};
+// ---------- Fiktive Therapiehistorie (Fassung 4, Schritt 1) ----------
+// Nur Änderungen werden gespeichert; Zeitabschnitte berechnet das Werkzeug. Pramipexol-Dosen als Base.
+// Klinisch freigegeben vom Nutzer am 2026-11-26 (Abfolge); Dosisstufen-Grenzen: [XX] – Quelle ausstehend.
+const THERAPIE = {
+  hinweis: 'FIKTIV – Beispiel für den ICF-Kreis, keine Therapieempfehlung',
+  klassen: [
+    { id: 'LD', titel: 'L-Dopa', atc: 'N04BA' },
+    { id: 'DA', titel: 'Dopaminagonisten', atc: 'N04BC' },
+    { id: 'MAOB', titel: 'MAO-B-Hemmer', atc: 'N04BD' },
+    { id: 'COMT', titel: 'COMT-Hemmer', atc: 'N04BX' },
+    { id: 'AMA', titel: 'Amantadin', atc: 'N04BB' },
+  ],
+  wirkstoffe: [
+    { id: 'ppx', wirkstoff: 'Pramipexol', kurz: 'PPX', klasse: 'DA', atc: 'N04BC05', form: 'retardiert', einheit: 'mg', dosisstufen: null },
+    { id: 'pir', wirkstoff: 'Piribedil', kurz: 'PIR', klasse: 'DA', atc: 'N04BC08', form: 'retardiert', einheit: 'mg', dosisstufen: null },
+    { id: 'ras', wirkstoff: 'Rasagilin', kurz: 'RAS', klasse: 'MAOB', atc: 'N04BD02', einheit: 'mg', dosisstufen: null },
+    { id: 'ldb', wirkstoff: 'Levodopa/Benserazid', kurz: 'LD', klasse: 'LD', atc: 'N04BA02', einheit: 'mg Levodopa', dosisstufen: null },
+    { id: 'ama', wirkstoff: 'Amantadin', kurz: 'AMA', klasse: 'AMA', atc: 'N04BB01', einheit: 'mg', dosisstufen: null },
+    { id: 'opi', wirkstoff: 'Opicapon', kurz: 'OPI', klasse: 'COMT', atc: 'N04BX04', einheit: 'mg', dosisstufen: null },
+  ],
+  aenderungen: [
+    { id: 'm01', datum: '2019-05-14', wirkstoff: 'ppx', aktion: 'start', tagesdosis: 0.26, schema: '1-0-0', indikation: 'Ersteinstellung: Bradykinese und Rigor' },
+    { id: 'm02', datum: '2019-05-28', wirkstoff: 'ppx', aktion: 'steigerung', tagesdosis: 0.52, schema: '1-0-0', grund: 'Aufdosierung' },
+    { id: 'm03', datum: '2019-11-12', wirkstoff: 'ppx', aktion: 'steigerung', tagesdosis: 1.05, schema: '1-0-0', grund: 'unzureichende Wirkung' },
+    { id: 'm04', datum: '2020-03-10', wirkstoff: 'ras', aktion: 'start', tagesdosis: 1, schema: '1-0-0', indikation: 'Ergänzung bei Restsymptomatik' },
+    { id: 'm05', datum: '2021-09-07', wirkstoff: 'ppx', aktion: 'stopp', tagesdosis: 0, grund: 'Nebenwirkung Beinödeme', nebenwirkung: 'nw1', ersetzt_durch: 'pir' },
+    { id: 'm06', datum: '2021-09-07', wirkstoff: 'pir', aktion: 'start', tagesdosis: 150, schema: '1-1-1 (je 50 mg)', indikation: 'Umstellung von Pramipexol (Beinödeme)', ersetzt: 'ppx' },
+    { id: 'm07', datum: '2021-09-07', wirkstoff: 'ldb', aktion: 'start', tagesdosis: 300, schema: '1-1-1 (je 100 mg)', indikation: 'zunehmende Bradykinese' },
+    { id: 'm08', datum: '2022-06-14', wirkstoff: 'ama', aktion: 'start', tagesdosis: 200, schema: '1-1-0 (je 100 mg)', indikation: 'Peak-Dose-Dyskinesien' },
+    { id: 'm09', datum: '2023-02-24', wirkstoff: 'ldb', aktion: 'steigerung', tagesdosis: 400, schema: '4 × 100 mg', grund: 'Wearing-off (PKT-Aufenthalt 1)' },
+    { id: 'm10', datum: '2023-06-20', wirkstoff: 'ldb', aktion: 'steigerung', tagesdosis: 500, schema: '5 × 100 mg', grund: 'Wearing-off am Nachmittag, Intervall verkürzt', kontakt: '2023-06-20' },
+    { id: 'm11', datum: '2024-11-19', wirkstoff: 'pir', aktion: 'reduktion', tagesdosis: 100, schema: '1-1-0 (je 50 mg)', grund: 'Tagesmüdigkeit', nebenwirkung: 'nw2', kontakt: '2024-11-19' },
+    { id: 'm12', datum: '2025-09-09', wirkstoff: 'pir', aktion: 'stopp', tagesdosis: 0, grund: 'Halluzinationen, Kognition subjektiv schlechter', nebenwirkung: 'nw3', kontakt: '2025-09-09' },
+    { id: 'm13', datum: '2025-09-09', wirkstoff: 'ama', aktion: 'stopp', tagesdosis: 0, grund: 'Halluzinationen', nebenwirkung: 'nw3', kontakt: '2025-09-09' },
+    { id: 'm14', datum: '2025-09-09', wirkstoff: 'ldb', aktion: 'steigerung', tagesdosis: 625, schema: '5 × 125 mg', grund: 'Ausgleich nach Absetzen des Agonisten', kontakt: '2025-09-09' },
+    { id: 'm15', datum: '2026-01-27', wirkstoff: 'opi', aktion: 'start', tagesdosis: 50, schema: '0-0-0-1 (zur Nacht)', indikation: 'motorische Fluktuationen', kontakt: '2026-01-27' },
+  ],
+  nebenwirkungen: [
+    { id: 'nw1', datum: '2021-08-15', wirkstoff: 'ppx', ereignis: 'Beinödeme beidseits', schwere: 'mittel', icf: null, massnahme: 'Umstellung auf Piribedil (m05, m06)' },
+    { id: 'nw2', datum: '2024-11-19', wirkstoff: 'pir', ereignis: 'Tagesmüdigkeit', schwere: 'leicht', icf: 'b134', massnahme: 'Dosisreduktion (m11), Fahrtauglichkeit angesprochen' },
+    { id: 'nw3', datum: '2025-08-20', wirkstoff: ['pir', 'ama'], ereignis: 'Optische Halluzinationen', schwere: 'leicht', icf: 'b156', massnahme: 'Piribedil und Amantadin abgesetzt, L-Dopa erhöht (m12–m14)' },
+  ],
+  devices: [
+    { id: 'dv1', datum: '2026-10-01', typ: 'abklaerung', variante: 'THS oder Pumpentherapie', aktion: 'geplant', indikation: 'Fluktuationen trotz optimierter oraler Therapie', details: 'L-Dopa-Test während PKT-Aufenthalt 2' },
+  ],
+};
+// Prüfung: Verweise vorhanden, Daten zeitlich geordnet, kein Wirkstoff nach Stopp ohne Neustart verändert
+(function pruefeTherapie(t, kontakte) {
+  const ws = new Set(t.wirkstoffe.map(w => w.id)), kl = new Set(t.klassen.map(k => k.id)), nw = new Set(t.nebenwirkungen.map(n => n.id));
+  const fehler = [];
+  t.wirkstoffe.forEach(w => { if (!kl.has(w.klasse)) fehler.push('Klasse unbekannt: ' + w.id); });
+  const laeuft = {};
+  t.aenderungen.forEach((a, i) => {
+    if (!ws.has(a.wirkstoff)) fehler.push('Wirkstoff unbekannt: ' + a.id);
+    if (i && a.datum < t.aenderungen[i - 1].datum) fehler.push('nicht zeitlich geordnet: ' + a.id);
+    if (a.nebenwirkung && !nw.has(a.nebenwirkung)) fehler.push('Nebenwirkung unbekannt: ' + a.id);
+    if (a.kontakt && !kontakte.includes(a.kontakt)) fehler.push('Kontakt nicht gefunden: ' + a.id);
+    if (a.aktion === 'start') { if (laeuft[a.wirkstoff]) fehler.push('Start trotz laufender Therapie: ' + a.id); laeuft[a.wirkstoff] = true; }
+    else { if (!laeuft[a.wirkstoff]) fehler.push('Änderung ohne Start: ' + a.id); if (a.aktion === 'stopp') laeuft[a.wirkstoff] = false; }
+  });
+  t.nebenwirkungen.forEach(n => [].concat(n.wirkstoff).forEach(w => { if (!ws.has(w)) fehler.push('Wirkstoff unbekannt: ' + n.id); }));
+  if (fehler.length) throw new Error('Therapiedaten fehlerhaft:\n' + fehler.join('\n'));
+})(THERAPIE, Object.keys(KONTAKT));
+
 const beispiel = {
   hinweis: 'FIKTIVER BEISPIELVERLAUF – keine echten Patientendaten',
-  format: 'pdq39: Item 1–39 → 0–4 (0 nie … 4 immer/kann gar nicht); whodas: Item D1.1–D6.8 → 1–5 (1 keine … 5 extrem/nicht möglich), null = nicht zutreffend; gas: ICF-Codes der GAS-Ziele des Aufenthalts',
+  format: 'pdq39: Item 1–39 → 0–4 (0 nie … 4 immer/kann gar nicht); whodas: Item D1.1–D6.8 → 1–5 (1 keine … 5 extrem/nicht möglich), null = nicht zutreffend; gas: ICF-Codes der GAS-Ziele des Aufenthalts; ereignisse: typ stationaer|arzt|pn, optional aussage (Kurzbefund) und konsequenz (Folgen für den weiteren Verlauf); therapie: wirkstoffe + aenderungen (aktion start|steigerung|reduktion|stopp, tagesdosis, schema, indikation/grund, kontakt = Datum des ärztlichen Kontakts) + nebenwirkungen (icf = betroffener Code) + devices',
   patient: { bezeichnung: 'Beispielpatient (fiktiv)', erstdiagnose: '2019' },
   ereignisse: [
     { typ: 'stationaer', von: '2023-02-22', bis: '2023-03-10', label: 'PKT-Aufenthalt 1' },
@@ -86,8 +162,9 @@ const beispiel = {
         ['2024-01-23', 'pn', 'Telefon-Follow-up PN'], ['2024-06-11', 'arzt', 'Parkinson-Ambulanz'], ['2024-11-19', 'arzt', 'Parkinson-Ambulanz'],
         ['2025-05-06', 'arzt', 'Parkinson-Ambulanz'], ['2025-08-12', 'pn', 'Telefon-Follow-up PN'], ['2025-09-09', 'arzt', 'Parkinson-Ambulanz'],
         ['2026-01-27', 'arzt', 'Parkinson-Ambulanz'], ['2026-05-19', 'arzt', 'Parkinson-Ambulanz'], ['2026-09-01', 'arzt', 'Parkinson-Ambulanz: Anmeldung PKT']]
-      .map(([datum, typ, label]) => ({ typ, datum, label })),
+      .map(([datum, typ, label]) => ({ typ, datum, label, ...(KONTAKT[datum] || {}) })),
   ],
+  therapie: THERAPIE,
   zeitpunkte: T.map((t, i) => ({
     ...t,
     pdq39: Object.fromEntries(Object.entries(pdq).map(([k, v]) => [k, v[i]])),
