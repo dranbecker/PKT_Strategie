@@ -60,7 +60,7 @@ Dokumenten dieses Repositorys verwendet werden.
 | **NRS 2002** | Nutritional Risk Screening 2002 – standardisiertes Screening auf Mangelernährungsrisiko |
 | **FEES** | Fiberendoskopische Evaluation des Schluckens – instrumentelle Schluckdiagnostik |
 | **Schellong-Test** | Kreislauftest im Liegen und Stehen zur Erkennung einer orthostatischen Hypotonie |
-| **PROM** | Patient-Reported Outcome Measure – von Patientinnen und Patienten selbst berichtetes Ergebnis (z. B. PDQ-39, WHODAS 2.0) |
+| **PROM** | Patient-Reported Outcome Measure – von Patientinnen und Patienten selbst berichtetes Ergebnis (z. B. PDQ-39, WHODAS 2.0, FOG-Q). **PROM-Erhebung** = strukturierte Selbstauskunft per standardisiertem Fragebogen, ohne Einschätzung durch das Behandlungsteam; abzugrenzen von untersuchten oder gemessenen Instrumenten wie MDS-UPDRS III, TUG, Mini-BESTest und MoCA |
 | **Kernset** | Kleines, festes Set an Assessments, das bei allen Patientinnen und Patienten zu Aufnahme und Entlassung erhoben wird |
 
 ## Medikation

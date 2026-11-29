@@ -2,6 +2,10 @@
 
 ## 2026-11-29
 
+### Geändert
+- `ABKUERZUNGEN.md`: Eintrag PROM um PROM-Erhebung und Abgrenzung zu
+  untersuchten Instrumenten ergänzt
+
 ### Hinzugefügt
 - `index.html`: Startseite des Projekts für GitHub Pages – ICF-Kreis
   prominent oben, darunter Einstieg, Prozesse, Rollen, Screenings,
