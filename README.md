@@ -95,7 +95,7 @@ Sofern nicht anders angegeben, stehen die Inhalte dieses Repositorys
 unter der **Creative Commons Attribution-NonCommercial 4.0 International
 (CC BY-NC 4.0)** Lizenz.
 
-© 2026 SRH Kurpfalzkrankenhaus
+© Dr. Andreas Becker, Chefarzt Neurologie, Parkinsonnetz Rhein-Neckar, 2026 SRH Kurpfalzkrankenhaus
 
 Die Inhalte dürfen unter angemessener Namensnennung geteilt und
 bearbeitet werden. Eine kommerzielle Nutzung ist nicht gestattet.
