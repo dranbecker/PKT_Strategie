@@ -2,7 +2,7 @@
 
 > **Status:** Konzept\
 > **Bezug:** OPS 8-97d.1 (14–20 Behandlungstage) als Regelfall.
-> Die PKT wird **pro Behandlungstag** vergütet – jeder Tag muss daher
+> Die PKT wird **pro Behandlungstag** vergütet. Jeder Tag muss daher
 > OPS-konform nachweisbar und therapeutisch genutzt sein.
 
 Die Patient Journey beschreibt den gesamten Behandlungspfad in
