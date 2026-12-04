@@ -6,7 +6,7 @@
 > OPS-konform nachweisbar und therapeutisch genutzt sein.
 
 Die Patient Journey beschreibt den gesamten Behandlungspfad in
-**12 Phasen** – von der ersten Kontaktaufnahme in der Parkinson-Ambulanz
+**12 Phasen** – von der ersten Kontaktaufnahme (Sekretariat oder über die  Parkinson-Ambulanz)
 bis zur langfristigen Patientenbindung. Für jede Phase ist festgelegt:
 
 - **Ziel** der Phase
