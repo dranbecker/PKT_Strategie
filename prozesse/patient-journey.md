@@ -26,6 +26,7 @@ Abkürzungen der Berufsgruppen: siehe [README](README.md#verwendete-abkürzungen
 | # | Phase | Zeitpunkt | Owner | Durchführung (R) |
 |---|---|---|---|---|
 | 1 | Erstkontakt Ambulanz | vor Aufnahme | ÄD | ÄD |
+| 1 | Erstkontakt Sekretariat (Einweisung) | vor Aufnahme | SE, PA |
 | 2 | Indikation & Anmeldung | vor Aufnahme | ÄD | ÄD, PA |
 | 3 | Pre-Admission | 2–4 Wochen vor Aufnahme | PA | PA, PN |
 | 4 | Aufnahmetag / Onboarding | Tag 1 | ÄD | PA, PF, PN |
