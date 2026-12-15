@@ -46,6 +46,28 @@ li small{display:block;color:var(--mut);font-size:13.5px}
 .chips a{font-size:13.5px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--bg)}
 .chips a:hover{border-color:var(--acc)}
 .hint{font-size:13.5px;color:var(--mut);margin:22px 0 0}
+/* Arbeitspakete */
+.aps{background:var(--card);border-radius:24px;padding:24px 28px;margin-bottom:36px}
+.aps h2{font-size:clamp(24px,3.5vw,30px);letter-spacing:-.015em;margin:2px 0 4px}
+.aphead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;align-items:flex-end;margin-bottom:14px}
+.total{min-width:220px}.total .big{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1}.total .big span{font-size:18px;color:var(--mut);font-weight:600}
+.total small{color:var(--mut);font-size:13.5px}
+.bar{display:inline-block;height:6px;width:72px;border-radius:3px;background:var(--line);overflow:hidden;vertical-align:middle}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:3px}
+.bar.big{display:block;width:100%;height:8px;margin:8px 0 4px}
+.apgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.apg{background:var(--bg);border-radius:16px;padding:14px 16px}
+.apg h4{margin:0 0 6px;font-size:15.5px}.apg h4 span{font-weight:400;color:var(--mut);font-size:13px;margin-left:4px}
+.apg li a b{font-variant-numeric:tabular-nums;margin-right:2px}
+.star{color:#c27c00;margin-left:6px}
+@media (prefers-color-scheme:dark){.star{color:#ff9f0a}}
+.apm{display:flex;align-items:center;gap:8px;margin-top:3px}
+.cnt{font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.pill{font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 8px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.pill.s-in-Arbeit{border-color:var(--acc);color:var(--acc)}
+.pill.s-in-Erprobung{border-color:#b07a00;color:#b07a00}
+.pill.s-abgeschlossen{background:#1a7f37;border-color:#1a7f37;color:#fff}
+@media (max-width:720px){.aps{padding:20px 18px}}
 footer{font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-top:16px;margin-top:32px}
 </style>
 </head>
@@ -69,6 +91,62 @@ footer{font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-
     <svg class="emblem" id="emblem" viewBox="-105 -105 210 210" role="img" aria-label="Stilisierter ICF-Kreis"></svg>
   </div>
 
+  <section class="aps" id="arbeitspakete">
+    <div class="aphead">
+      <div>
+        <p class="kicker">Umsetzung · Kick-off Dezember 2026</p>
+        <h2>Arbeitspakete</h2>
+        <p class="sub">20 Pakete entlang der Patient Journey – mit Verantwortung (A/R), Aufgaben und Fortschritt. ★ = Startpaket</p>
+      </div>
+      <div class="total">
+        <div class="big">8<span> / 91</span></div>
+        <div class="bar big" role="img" aria-label="8 von 91 Aufgaben erledigt"><i style="width:9%"></i></div>
+        <small>Aufgaben erledigt · 6 Pakete in Arbeit</small>
+      </div>
+    </div>
+    <div class="apgrid">
+      <div class="apg"><h4>Vor der Aufnahme <span>Journey 1–3</span></h4><ul>
+        <li><a href="https://github.com/dranbecker/PKT_Strategie/blob/main/arbeitspakete/ap-1-1-pre-onboarding-datenerfassung.md"><b>1.1</b> Pre-Onboarding: Datenerfassung</a><div class="apm"><span class="pill s-in-Arbeit">in Arbeit</span><span class="bar" role="img" aria-label="1 von 7 Aufgaben erledigt"><i style="width:14%"></i></span><span class="cnt">1/7</span></div><small>A: Chefarzt</small></li>
+        <li><a href="https://github.com/dranbecker/PKT_Strategie/blob/main/arbeitspakete/ap-1-1-3-kkh-park-schablone.md"><b>1.1.3</b> KKH-Park-Schablone / Steckbrief</a><div class="apm"><span class="pill s-in-Arbeit">in Arbeit</span><span class="bar" role="img" aria-label="1 von 6 Aufgaben erledigt"><i style="width:17%"></i></span><span class="cnt">1/6</span></div><small>A: Chefarzt</small></li>
+        <li><a href="https://github.com/dranbecker/PKT_Strategie/blob/main/arbeitspakete/ap-1-1-4-bundeseinheitlicher-medikationsplan.md"><b>1.1.4</b> Bundeseinheitlicher Medikationsplan und Vorab-Informationen</a><div class="apm"><span class="pill s-offen">offen</span><span class="bar" role="img" aria-label="0 von 6 Aufgaben erledigt"><i style="width:0%"></i></span><span class="cnt">0/6</span></div><small>A: OA</small></li>
+        <li><a href="https://github.com/dranbecker/PKT_Strategie/blob/main/arbeitspakete/ap-1-1-5-anap.md"><b>1.1.5</b> ANAP – Akutneurologische Aufnahmeplanung überdenken</a><div class="apm"><span class="pill s-offen">offen</span><span class="bar" role="img" aria-label="0 von 3 Aufgaben erledigt"><i style="width:0%"></i></span><span class="cnt">0/3</span></div><small>A: Chefarzt</small></li>
+      </ul></div>
+      <div class="apg"><h4>Aufnahme und Screening <span>Journey 4–5</span></h4><ul>
+        <li><a href="https://github.com/dranbecker/PKT_Strategie/blob/main/arbeitspakete/ap-2-1-die-ersten-48h.md"><b>2.1</b> Die ersten 48 Stunden</a><div class="apm"><span class="pill s-offen">offen</span><span class="bar" role="img" aria-label="0 von 5 Aufgaben erledigt"><i style="width:0%"></i></span><span class="cnt">0/5</span></div><small>A: Leitung Therapien</small></li>
+        <li><a href="https://github.com/dranbecker/PKT_Strategie/blob/main/arbeitspakete/ap-2-2-tag-1.md"><b>2.2</b> Tag 1: Planung von Therapie, Tests und Assessments</a><div class="apm"><span class="pill s-offen">offen</span><span class="bar" role="img" aria-label="0 von 4 Aufgaben erledigt"><i style="width:0%"></i></span><span class="cnt">0/4</span></div><small>A: Leitung Therapien</small></li>
+        <li><a href="https://github.com/dranbecker/PKT_Strategie/blob/main/arbeitspakete/ap-2-2-2-tag-1-logistik.md"><b>2.2.2</b> Tag 1: zeitliche und räumliche Logistik</a><div class="apm"><span class="pill s-in-Arbeit">in Arbeit</span><span class="bar" role="img" aria-label="2 von 6 Aufgaben erledigt"><i style="width:33%"></i></span><span class="cnt">2/6</span></div><small>A: Pflegeleitung Station</small></li>
+        <li><a href="https://github.com/dranbecker/PKT_Strategie/blob/main/arbeitspakete/ap-2-3-tag-2-ff.md"><b>2.3</b> Aufteilung der übrigen Aufgaben auf Tag 2 ff.</a><div class="apm"><span class="pill s-offen">offen</span><span class="bar" role="img" aria-label="0 von 2 Aufgaben erledigt"><i style="width:0%"></i></span><span class="cnt">0/2</span></div><small>A: Leitung Therapien</small></li>
+      </ul></div>
+      <div class="apg"><h4>Ziele und Teambesprechung <span>Journey 6 und 9</span></h4><ul>
+        <li><a href="https://github.com/dranbecker/PKT_Strategie/blob/main/arbeitspakete/ap-3-1-icf-core-set-zielkatalog.md"><b>3.1</b> ICF-Core-Set-Items und Zielkatalog</a><div class="apm"><span class="pill s-in-Arbeit">in Arbeit</span><span class="bar" role="img" aria-label="1 von 4 Aufgaben erledigt"><i style="width:25%"></i></span><span class="cnt">1/4</span></div><small>A: Chefarzt</small></li>
+        <li><a href="https://github.com/dranbecker/PKT_Strategie/blob/main/arbeitspakete/ap-3-2-ops-wochenstruktur.md"><b>3.2</b> OPS-Struktur in der Wochenstruktur</a><span class="star" title="Startpaket">★</span><div class="apm"><span class="pill s-in-Arbeit">in Arbeit</span><span class="bar" role="img" aria-label="2 von 9 Aufgaben erledigt"><i style="width:22%"></i></span><span class="cnt">2/9</span></div><small>A: OA</small></li>
+        <li><a href="https://github.com/dranbecker/PKT_Strategie/blob/main/arbeitspakete/ap-3-3-visitenstruktur.md"><b>3.3</b> Visitenstruktur</a><span class="star" title="Startpaket">★</span><div class="apm"><span class="pill s-offen">offen</span><span class="bar" role="img" aria-label="0 von 5 Aufgaben erledigt"><i style="width:0%"></i></span><span class="cnt">0/5</span></div><small>A: OA</small></li>
+      </ul></div>
+      <div class="apg"><h4>Therapieplanung <span>Journey 7–8</span></h4><ul>
+        <li><a href="https://github.com/dranbecker/PKT_Strategie/blob/main/arbeitspakete/ap-4-1-therapeutische-planung.md"><b>4.1</b> Therapeutische Planung nach Schwerpunkten</a><div class="apm"><span class="pill s-offen">offen</span><span class="bar" role="img" aria-label="0 von 4 Aufgaben erledigt"><i style="width:0%"></i></span><span class="cnt">0/4</span></div><small>A: Leitung Therapien</small></li>
+      </ul></div>
+      <div class="apg"><h4>Entlassung <span>Journey 11</span></h4><ul>
+        <li><a href="https://github.com/dranbecker/PKT_Strategie/blob/main/arbeitspakete/ap-6-1-behandlungsbericht.md"><b>6.1</b> Behandlungsbericht / Entlassbericht</a><div class="apm"><span class="pill s-offen">offen</span><span class="bar" role="img" aria-label="0 von 5 Aufgaben erledigt"><i style="width:0%"></i></span><span class="cnt">0/5</span></div><small>A: Chefarzt</small></li>
+        <li><a href="https://github.com/dranbecker/PKT_Strategie/blob/main/arbeitspakete/ap-6-2-entlassgespraech.md"><b>6.2</b> Entlassgespräch</a><div class="apm"><span class="pill s-offen">offen</span><span class="bar" role="img" aria-label="0 von 3 Aufgaben erledigt"><i style="width:0%"></i></span><span class="cnt">0/3</span></div><small>A: OA</small></li>
+        <li><a href="https://github.com/dranbecker/PKT_Strategie/blob/main/arbeitspakete/ap-6-2-1-informationsmappe.md"><b>6.2.1</b> Informationsmappe / FAQs</a><div class="apm"><span class="pill s-offen">offen</span><span class="bar" role="img" aria-label="0 von 5 Aufgaben erledigt"><i style="width:0%"></i></span><span class="cnt">0/5</span></div><small>A: Pflegeleitung Station</small></li>
+      </ul></div>
+      <div class="apg"><h4>Nachsorge (zukünftig) <span>Journey 12</span></h4><ul>
+        <li><a href="https://github.com/dranbecker/PKT_Strategie/blob/main/arbeitspakete/ap-7-1-netzwerkintegration.md"><b>7.1</b> Netzwerkintegration der Patientinnen und Patienten</a><div class="apm"><span class="pill s-offen">offen</span><span class="bar" role="img" aria-label="0 von 3 Aufgaben erledigt"><i style="width:0%"></i></span><span class="cnt">0/3</span></div><small>A: OA</small></li>
+        <li><a href="https://github.com/dranbecker/PKT_Strategie/blob/main/arbeitspakete/ap-7-2-pa-paket.md"><b>7.2</b> PA-Paket: Verantwortlichkeiten im Gesamtprozess</a><div class="apm"><span class="pill s-offen">offen</span><span class="bar" role="img" aria-label="0 von 3 Aufgaben erledigt"><i style="width:0%"></i></span><span class="cnt">0/3</span></div><small>A: [XX]</small></li>
+      </ul></div>
+      <div class="apg"><h4>Übergreifend <span>Belegung, Befähigung</span></h4><ul>
+        <li><a href="https://github.com/dranbecker/PKT_Strategie/blob/main/arbeitspakete/ap-8-1-belegung.md"><b>8.1</b> Belegung</a><div class="apm"><span class="pill s-offen">offen</span><span class="bar" role="img" aria-label="0 von 2 Aufgaben erledigt"><i style="width:0%"></i></span><span class="cnt">0/2</span></div><small>A: Chefarzt</small></li>
+        <li><a href="https://github.com/dranbecker/PKT_Strategie/blob/main/arbeitspakete/ap-8-2-befaehigung.md"><b>8.2</b> Befähigung der Patientinnen und Patienten</a><div class="apm"><span class="pill s-in-Arbeit">in Arbeit</span><span class="bar" role="img" aria-label="1 von 5 Aufgaben erledigt"><i style="width:20%"></i></span><span class="cnt">1/5</span></div><small>A: Pflegeleitung Station</small></li>
+      </ul></div>
+      <div class="apg"><h4>Digitalisierung <span>gesamter Prozess</span></h4><ul>
+        <li><a href="https://github.com/dranbecker/PKT_Strategie/blob/main/arbeitspakete/ap-9-digitalisierung.md"><b>9</b> Digitalisierung des gesamten PKT-3.0-Prozesses</a><div class="apm"><span class="pill s-offen">offen</span><span class="bar" role="img" aria-label="0 von 4 Aufgaben erledigt"><i style="width:0%"></i></span><span class="cnt">0/4</span></div><small>A: Chefarzt</small></li>
+      </ul></div>
+    </div>
+    <div class="btns" style="margin-top:16px">
+      <a class="btn ghost" href="https://github.com/dranbecker/PKT_Strategie/blob/main/arbeitspakete/README.md">Übersicht mit Journey-Zuordnung</a>
+    </div>
+  </section>
+
   <div class="grid">
     <section>
       <h3>Einstieg</h3>
@@ -85,9 +163,10 @@ footer{font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-
       <h3>Prozesse</h3>
       <p class="sub">Wer macht was, wann – und wer hält welche Daten</p>
       <ul>
-        <li><a href="https://github.com/dranbecker/PKT_Strategie/blob/main/prozesse/patient-journey.md">Patient Journey</a><span class="st">Konzept</span><small>12 Phasen von der Ambulanz bis zur Nachsorge</small></li>
+        <li><a href="https://github.com/dranbecker/PKT_Strategie/blob/main/prozesse/patient-journey.md">Patient Journey</a><span class="st">Konzept</span><small>12 Phasen vom Erstkontakt (Ambulanz oder Sekretariat) bis zur Nachsorge</small></li>
         <li><a href="https://github.com/dranbecker/PKT_Strategie/blob/main/prozesse/raci-matrix.md">RACI-Matrix und Datenhoheit</a><span class="st">Konzept</span><small>Verantwortung je Aufgabe, ein Owner je Datenobjekt</small></li>
         <li><a href="https://github.com/dranbecker/PKT_Strategie/blob/main/prozesse/icf-ziele-und-messung.md">ICF-Ziele und Messung</a><span class="st">Konzept</span><small>GAS-Zielmatrix und Kernset der Assessments</small></li>
+        <li><a href="#arbeitspakete">Arbeitspakete zur Umsetzung</a><small>Verantwortung und Fortschritt je Paket</small></li>
         <li><a href="https://github.com/dranbecker/PKT_Strategie/blob/main/prozesse/README.md">Alle Prozessdokumente</a></li>
       </ul>
     </section>

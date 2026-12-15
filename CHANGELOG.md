@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-15 (Startseite)
+
+### Geändert
+- `index.html`: Bereich „Arbeitspakete“ unter dem ICF-Kreis – alle 20
+  Pakete nach Journey-Abschnitt gruppiert, je Paket Status,
+  Fortschrittsbalken (erledigte Aufgaben), Accountable und Kennzeichnung
+  der Startpakete; Gesamtfortschritt oben rechts; Link aus „Prozesse“
+
 ## 2026-12-15
 
 ### Hinzugefügt
