@@ -1,5 +1,35 @@
 # Changelog
 
+## 2026-12-15
+
+### Hinzugefügt
+- `arbeitspakete/`: 20 Arbeitspakete aus dem Kick-off-Arbeitstreffen
+  PKT 3.0, geschnitten entlang der Patient Journey. Je Paket:
+  Accountable und Responsible als Rolle, Ziel, Inhalte aus dem Kick-off,
+  Verweise auf die betroffenen Dokumente des Gesamtprojekts, Aufgaben als
+  Checkliste (Fortschritt), Abhängigkeiten, offene Fragen `[XX]` und
+  Verlauf. Startpakete: AP 3.2 (OPS-Struktur in der Wochenstruktur) und
+  AP 3.3 (Visitenstruktur). Status: Konzept
+- `arbeitspakete/README.md`: Übersicht mit Status und Fortschritt je
+  Paket sowie Zuordnung der Journey-Phasen zu den Paketen
+- `arbeitspakete/ap-1-1-3-kkh-park-schablone.md`: Schablone als
+  Bündelung der immer erhobenen Daten mit Verweis auf Datenhoheit,
+  Screenings und Kernset
+
+### Geändert
+- `README.md`, `index.html`: Link auf die Arbeitspakete
+- `prozesse/patient-journey.md`: Verweis auf die Arbeitspakete je Phase
+- `prozesse/raci-matrix.md`: Verweis von der Datenhoheit auf die
+  KKH-Park-Schablone
+- `ABKUERZUNGEN.md`: CA, FA, SE, Leitung Therapien, Pflegeleitung
+  Station, AP, KIM, LSTM, ENTE, Jour fixe; ANAP = akutneurologische bzw.
+  neurologische Aufnahmeplanung
+- `prozesse/patient-journey.md`, `prozesse/raci-matrix.md`: Phase 1.1
+  „Erstkontakt über das Sekretariat (Einweisung)“ (Owner SE, PA;
+  Durchführung SE)
+- Arbeitspakete: Teambesprechung findet immer statt (OPS-Pflicht);
+  LSTM und ENTE in AP 3.2 erläutert; ANAP-Begriff in AP 1.1.5 geklärt
+
 ## 2026-11-29
 
 ### Geändert

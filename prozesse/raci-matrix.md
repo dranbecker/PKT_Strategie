@@ -32,6 +32,7 @@ Abkürzungen: siehe [README](README.md#verwendete-abkürzungen).
 | Phase / Aufgabe | ÄD | PA | PN | PF | PT | ET | LO | NP | PSY | SKM | SD | KP | EB |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | **1 Erstkontakt Ambulanz** | A/R | C | C | | | | | | | | | | |
+| **1.1 Erstkontakt Sekretariat (Einweisung)** – Durchführung SE (R), Owner SE und PA | I | A (mit SE) | | | | | | | | | | | |
 | **2 Indikation & Anmeldung** | A/R | R | I | I | | | | | | | I | | |
 | **3 Pre-Admission** | | | | | | | | | | | | | |
 | ANAP vervollständigen, Vorbefunde | A | R | C | | | | | | | | | | |
@@ -86,6 +87,10 @@ Abkürzungen: siehe [README](README.md#verwendete-abkürzungen).
 Diese Tabelle ist das zentrale Werkzeug gegen Mehrfach-Anamnese: Jedes
 Datenobjekt hat **genau einen Owner**, der es erhebt und aktuell hält.
 Alle anderen Berufsgruppen **lesen** es.
+
+Die Daten, die bei jeder Aufnahme immer erhoben werden, werden in der
+[KKH-Park-Schablone (AP 1.1.3)](../arbeitspakete/ap-1-1-3-kkh-park-schablone.md)
+zu einem Steckbrief zusammengefasst.
 
 | Datenobjekt | Owner (erhebt) | Zeitpunkt | Nutzer (lesen, nicht neu erheben) |
 |---|---|---|---|

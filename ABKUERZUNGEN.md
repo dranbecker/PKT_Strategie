@@ -24,6 +24,11 @@ Dokumenten dieses Repositorys verwendet werden.
 | **SD** | Sozialdienst / Klinische Sozialarbeit |
 | **KP** | Klinische Pharmazie |
 | **EB** | Ernährungsberatung / Ernährungsmedizin |
+| **CA** | Chefärztin bzw. Chefarzt |
+| **FA** | Fachärztin bzw. Facharzt |
+| **SE** | Sekretariat und Aufnahmemanagement |
+| **Leitung Therapien** | Leitung der Therapiebereiche (PT, ET, LO, NP) |
+| **Pflegeleitung Station** | pflegerische Leitung der Parkinson-Station |
 
 ## Versorgung, Klassifikation und Organisation
 
@@ -36,10 +41,15 @@ Dokumenten dieses Repositorys verwendet werden.
 | **WHO** | World Health Organization (Weltgesundheitsorganisation) |
 | **S2k** | Leitlinien-Entwicklungsstufe: strukturierte Konsensfindung eines repräsentativen Expertengremiums |
 | **DGN** | Deutsche Gesellschaft für Neurologie |
-| **ANAP** | Neurologische Aufnahmeplanung – projektspezifischer Ausgangspunkt mit Fragestellungen, Vorbefunden und Sicherheitsaspekten vor der Aufnahme |
+| **ANAP** | Akutneurologische bzw. neurologische Aufnahmeplanung – projektspezifischer Ausgangspunkt mit Fragestellungen, Vorbefunden und Sicherheitsaspekten vor der Aufnahme |
 | **KIS** | Krankenhausinformationssystem; hier **Orbis** (Hersteller Dedalus) |
 | **RACI** | Responsible (führt durch), Accountable (verantwortet), Consulted (wird einbezogen), Informed (wird informiert) – Methode zur Aufgabenverteilung |
 | **SOP** | Standard Operating Procedure – schriftlich festgelegte Arbeitsanweisung |
+| **AP** | Arbeitspaket des Projekts PKT 3.0 (siehe [Arbeitspakete](arbeitspakete/README.md)) |
+| **KIM** | Kommunikation im Medizinwesen – sicherer E-Mail-Dienst der Telematikinfrastruktur |
+| **LSTM** | Leistungsstellen-Anforderung über das KIS (Orbis) |
+| **ENTE** | Entlassmanagement im KIS (Orbis) |
+| **Jour fixe** | regelmäßiger, fest vereinbarter Abstimmungstermin |
 | **THS** | Tiefe Hirnstimulation |
 | **GdB** | Grad der Behinderung (Schwerbehindertenrecht) |
 | **KKH** | SRH Kurpfalzkrankenhaus Heidelberg |

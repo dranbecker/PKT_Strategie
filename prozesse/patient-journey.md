@@ -6,7 +6,7 @@
 > OPS-konform nachweisbar und therapeutisch genutzt sein.
 
 Die Patient Journey beschreibt den gesamten Behandlungspfad in
-**12 Phasen** – von der ersten Kontaktaufnahme (Sekretariat oder über die  Parkinson-Ambulanz)
+**12 Phasen** – von der ersten Kontaktaufnahme (Sekretariat oder über die Parkinson-Ambulanz)
 bis zur langfristigen Patientenbindung. Für jede Phase ist festgelegt:
 
 - **Ziel** der Phase
@@ -39,6 +39,9 @@ Abkürzungen der Berufsgruppen: siehe [README](README.md#verwendete-abkürzungen
 | 11 | Entlassung | Tag 14–20 | ÄD | PA, PN, KP |
 | 12 | Nachsorge & Patientenbindung | nach Entlassung, jährlich | PN | PN, PA, SD |
 
+Die Umsetzung je Phase ist in den [Arbeitspaketen PKT 3.0](../arbeitspakete/README.md#patient-journey-und-zuständigkeiten)
+beschrieben – mit Verantwortung (A/R) und Fortschritt.
+
 ---
 
 ## Phase 1 – Erstkontakt in der Parkinson-Ambulanz
@@ -58,6 +61,25 @@ Versorgungsform ist und welche Fragestellungen sie beantworten soll.
 **Redundanzvermeidung:** Die Ambulanzdokumentation ist der Startpunkt
 der ANAP. Was hier erhoben wurde, wird bei der Aufnahme nicht erneut
 erfragt, sondern nur aktualisiert.
+
+## Phase 1.1 – Erstkontakt über das Sekretariat (Einweisung)
+
+**Ziel:** Patientinnen und Patienten, die nicht über die Parkinson-Ambulanz,
+sondern mit einer Einweisung kommen, werden strukturiert erfasst und in
+Phase 2 übergeben.
+
+- **Owner:** SE, PA
+- **Durchführung:** SE (Sekretariat und Aufnahmemanagement)
+- **Output:** Anfrage bzw. Einweisung erfasst, Weitergabe zur Indikation
+  und Anmeldung
+
+Details werden in den Arbeitspaketen
+[AP 1.1 Pre-Onboarding](../arbeitspakete/ap-1-1-pre-onboarding-datenerfassung.md) und
+[AP 1.1.4 Medikationsplan und Vorab-Informationen](../arbeitspakete/ap-1-1-4-bundeseinheitlicher-medikationsplan.md)
+erarbeitet.
+
+**Redundanzvermeidung:** Wie in Phase 1 werden die hier erfassten Angaben
+in die ANAP übernommen und nicht erneut erfragt.
 
 ## Phase 2 – Indikation & Anmeldung
 

@@ -33,6 +33,7 @@ Erprobung befinden.
 
 - [Abkürzungs- und Begriffsverzeichnis](ABKUERZUNGEN.md)
 - [Prozesse: Patient Journey, RACI-Matrix, ICF-Ziele](prozesse/README.md)
+- [Arbeitspakete PKT 3.0 mit Verantwortung und Fortschritt](arbeitspakete/README.md)
 - [Rollenprofile: Oberärzte, Physician Assistance, Parkinson Nurse](rollen/)
 - [Werkzeuge: Orbis-Textbausteine heute, PARson als Vision](werkzeuge/README.md)
   - [Orbis-Textbausteine: Aufnahme, Screenings, Zielmatrix, Teambesprechung, Arztbrief](werkzeuge/orbis/README.md)
